@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Playwright
+/playwright-report/
+/test-results/
+/.ms-playwright/
+
+# Salidas del scraper
+/out/
+*.ndjson
+*.csv
+*.parquet
+*.png
+
+# Config/local
+.env
+.env.local
+
