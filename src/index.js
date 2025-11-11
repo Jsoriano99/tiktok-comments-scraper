@@ -18,6 +18,7 @@ import path from "path";
 import pLimit from "p-limit";
 import { scrapeVideo } from "./scrapeVideo.js";
 
+
 // 1) Definición de CLI y parseo de opciones
 program
   .requiredOption("--input <file>", "Archivo con URLs de los vídeos")
@@ -70,25 +71,27 @@ const limit = pLimit(concurrency);
 // 6) Resumen claro (todavía no scrapea)
 if (urls.length > 0) {
     console.log("→ Verificando acceso y panel de comentarios en 1 vídeo…");
-  
-    const res = await scrapeVideo(urls[0], { headless: false });
-  
+
+    const res = await scrapeVideo(urls[0], { headless: false, outDir });
+
     if (res.ok) {
-      console.log("✅ Vídeo abierto.");
-      console.log(`   Título: ${res.title}`);
-      console.log(`   Panel comentarios abierto: ${res.commentsPanelOpened}`);
-      console.log(`   Selector detectado:       ${res.detectedSelector || "N/D"}`);
-      console.log(`   Comentarios visibles:     ${res.visibleComments}`);
-      if (res.screenshotPath) {
-        console.log(`   Screenshot diagnóstico:   ${res.screenshotPath}`);
-      }
+        console.log("✅ Vídeo abierto.");
+        console.log(`   Título: ${res.title}`);
+        console.log(`   Panel comentarios abierto: ${res.commentsPanelOpened}`);
+        console.log(`   Selector detectado:       ${res.detectedSelector || "N/D"}`);
+        console.log(`   Comentarios visibles:     ${res.visibleComments}`);
+        console.log(`   Extraídos:                ${res.extracted ?? 0}`);
+        if (res.savedFile) console.log(`   Guardado en:             ${res.savedFile}`);
+        if (res.screenshotPath) console.log(`   Screenshot diagnóstico:   ${res.screenshotPath}`);
+        if (res.htmlPath)       console.log(`   HTML diagnóstico:         ${res.htmlPath}`);
     } else {
-      console.error("❌ Falló la verificación:", res.error);
-    }
-  } else {
-    console.warn("⚠️ No hay URLs en el archivo de entrada.");
-  }
+        console.error("❌ Falló la verificación:", res.error);
+    } 
+    }else {
+      console.warn("⚠️ No hay URLs en el archivo de entrada.");
+}
+
   
 
-// 7) Tomamos la primera URL de prueba y solo la abrimos
+
 
